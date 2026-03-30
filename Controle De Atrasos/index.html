@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controle de Atrasos - Escola</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-clock"></i> Controle de Atrasos</h1>
+            <div class="data-atual">
+                <strong>Data:</strong> <span id="dataHoje"></span>
+                <strong>Horário limite: 07:10</strong>
+            </div>
+        </header>
+
+        <!-- Formulário de Registro -->
+        <section class="form-section">
+            <h2><i class="fas fa-user-plus"></i> Registrar Atraso</h2>
+            <form id="formAtraso">
+                <div class="form-group">
+                    <label for="nomeAluno"><i class="fas fa-user"></i> Nome do Aluno:</label>
+                    <input type="text" id="nomeAluno" required placeholder="Digite o nome completo">
+                </div>
+                
+                <div class="form-group">
+                    <label for="turma"><i class="fas fa-graduation-cap"></i> Turma:</label>
+                    <select id="turma" required>
+                        <option value="">Selecione a turma</option>
+                        <option value="1º Ano">1º Ano</option>
+                        <option value="2º Ano">2º Ano</option>
+                        <option value="3º Ano">3º Ano</option>
+                        <option value="4º Ano">4º Ano</option>
+                        <option value="5º Ano">5º Ano</option>
+                        <option value="6º Ano">6º Ano</option>
+                        <option value="7º Ano">7º Ano</option>
+                        <option value="8º Ano">8º Ano</option>
+                        <option value="9º Ano">9º Ano</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="horarioChegada"><i class="fas fa-clock"></i> Horário de Chegada:</label>
+                    <input type="time" id="horarioChegada" required>
+                </div>
+                
+                <button type="submit">
+                    <i class="fas fa-plus"></i> Registrar Atraso
+                </button>
+            </form>
+        </section>
+
+        <!-- Estatísticas -->
+        <section class="stats">
+            <div class="stat-card total">
+                <i class="fas fa-users"></i>
+                <div>
+                    <h3 id="totalAtrasos">0</h3>
+                    <p>Total de Atrasos Hoje</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lista de Atrasados -->
+        <section class="lista-section">
+            <h2><i class="fas fa-list"></i> Alunos Atrasados Hoje</h2>
+            <div class="filtros">
+                <button class="filtro-btn active" data-filtro="todos">Todos</button>
+                <button class="filtro-btn" data-filtro="turma">Por Turma</button>
+            </div>
+            <div id="listaAtrasos" class="lista-atrasos">
+                <p class="vazia" id="listaVazia">Nenhum aluno atrasado registrado hoje.</p>
+            </div>
+        </section>
+
+        <!-- Relatórios -->
+        <section class="relatorio-section">
+            <h2><i class="fas fa-chart-bar"></i> Relatório do Dia</h2>
+            <button id="btnRelatorio" class="btn-relatorio">
+                <i class="fas fa-download"></i> Gerar Relatório CSV
+            </button>
+            <div id="relatorio" class="relatorio oculto"></div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
